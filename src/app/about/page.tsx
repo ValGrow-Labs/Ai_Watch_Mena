@@ -8,15 +8,18 @@ import {
   Building,
   CheckCircle2,
   ChevronRight,
-  BookOpen,
   ArrowRight,
+  HeartHandshake,
 } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About AI Watch MENA | Editorial Charter & Regional Coverage",
+  title: "About AI Watch MENA | Purpose, Editorial Standards & Bureaus",
   description:
     "AI Watch MENA is an independent technology intelligence publication dedicated to tracking artificial intelligence policies, research, and investments across the Middle East & North Africa.",
+  alternates: {
+    canonical: "https://aiwatchmena.com/about",
+  },
 };
 
 export default function AboutPage() {
@@ -24,22 +27,22 @@ export default function AboutPage() {
     {
       title: "Verifiable Primary Sourcing",
       description:
-        "Every dispatch is grounded in official government gazettes, sovereign wealth declarations, peer-reviewed benchmarks, or authenticated institutional disclosures. We do not publish speculative hearsay.",
+        "Every dispatch is grounded in official government gazettes, sovereign wealth declarations, peer-reviewed benchmarks, or authenticated institutional disclosures. We do not publish speculative hype.",
     },
     {
-      title: "Regional Sovereign Nuance",
+      title: "Regional Nuance & Context",
       description:
-        "We understand the cultural, legislative, and computational distinctions across Riyadh, Abu Dhabi, Doha, Cairo, and Amman, avoiding broad generalizations about Arab technology ecosystems.",
+        "We understand the cultural, legislative, and technological distinctions between Riyadh, Abu Dhabi, Doha, Cairo, and Amman, avoiding one-size-fits-all generalizations about the region.",
     },
     {
-      title: "Strict Academic & Editorial Independence",
+      title: "Academic & Editorial Independence",
       description:
         "Demonstration research briefings and commercial partnerships are transparently labeled. Editorial coverage is determined solely by technological and public policy significance.",
     },
     {
-      title: "Comprehensive 8-Nation Monitoring",
+      title: "Continuous 8-Nation Monitoring",
       description:
-        "Continuous multi-jurisdiction tracking across Saudi Arabia, UAE, Qatar, Bahrain, Kuwait, Oman, Egypt, and Jordan.",
+        "Dedicated monitoring across Saudi Arabia, UAE, Qatar, Bahrain, Kuwait, Oman, Egypt, and Jordan.",
     },
   ];
 
@@ -67,113 +70,113 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-brand-lightBg py-10 sm:py-16">
+    <div className="min-h-screen bg-brand-lightBg py-6 sm:py-10">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumbs */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-brand-slate mb-6">
-          <Link href="/" className="hover:text-brand-electric">
+        {/* Breadcrumbs - Tight */}
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-brand-slate mb-4">
+          <Link href="/" className="hover:text-brand-electric transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3" />
           <span className="font-semibold text-brand-midnight">About AI Watch MENA</span>
         </nav>
 
-        {/* Hero Section */}
-        <div className="rounded-3xl border border-brand-border bg-brand-midnight text-white p-8 sm:p-12 shadow-card mb-12">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-brand-brightBlue mb-4">
+        {/* Hero Section - Compact & Punchy */}
+        <div className="rounded-2xl border border-brand-border bg-brand-midnight text-white p-6 sm:p-10 shadow-subtle mb-8">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-xs font-semibold text-brand-brightBlue mb-3">
             <Globe className="h-3.5 w-3.5" />
-            <span>The Independent Regional Publication</span>
+            <span>Independent Regional Technology Journalism</span>
           </div>
 
-          <h1 className="font-editorial text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
             Tracking Artificial Intelligence Across the Middle East.
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
-            AI Watch MENA (aiwatchmena.com) is the premier independent news and research publication dedicated exclusively to chronicling the rapid emergence of the Middle East and North Africa as a sovereign global computing hub.
+          <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            AI Watch MENA (aiwatchmena.com) is an independent news and research publication dedicated to chronicling the Middle East and North Africa&apos;s emergence as a global center for artificial intelligence, clean-energy computing, and sovereign foundation models.
           </p>
 
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-white/10 pt-6">
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-white/10 pt-4">
             <div>
-              <div className="text-2xl font-black text-white">aiwatchmena.com</div>
-              <div className="text-xs text-slate-400 mt-0.5">Primary Domain</div>
+              <div className="text-xl sm:text-2xl font-black text-white">aiwatchmena.com</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Primary Domain</div>
             </div>
             <div>
-              <div className="text-2xl font-black text-brand-brightBlue">8 Nations</div>
-              <div className="text-xs text-slate-400 mt-0.5">Permanent Monitoring</div>
+              <div className="text-xl sm:text-2xl font-black text-brand-brightBlue">8 Nations</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Permanent Monitoring</div>
             </div>
             <div>
-              <div className="text-2xl font-black text-white">4 Bureaus</div>
-              <div className="text-xs text-slate-400 mt-0.5">Regional Editorial Hubs</div>
+              <div className="text-xl sm:text-2xl font-black text-white">4 Bureaus</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Regional Desks</div>
             </div>
             <div>
-              <div className="text-2xl font-black text-brand-brightBlue">Independent</div>
-              <div className="text-xs text-slate-400 mt-0.5">Editorial Charter</div>
+              <div className="text-xl sm:text-2xl font-black text-brand-brightBlue">Independent</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Editorial Charter</div>
             </div>
           </div>
         </div>
 
-        {/* Mission & Audience */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <div className="rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-subtle">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-softBlue text-brand-electric mb-4">
+        {/* Mission & Audience - Crisp Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+          <div className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-softBlue text-brand-electric mb-3">
               <Award className="h-5 w-5" />
             </div>
-            <h2 className="font-editorial text-2xl font-bold text-brand-midnight">
-              Our Mission
+            <h2 className="font-editorial text-xl font-bold text-brand-midnight">
+              Our Purpose
             </h2>
-            <p className="mt-3 text-sm text-brand-slate leading-relaxed">
-              To provide business leaders, institutional investors, research scientists, policymakers, and founders with credible, authoritative reporting on artificial intelligence developments across the Arabian Gulf and North Africa.
+            <p className="mt-2 text-xs sm:text-sm text-brand-slate leading-relaxed">
+              We help business executives, investors, developers, and researchers understand what is actually happening in Middle Eastern AI — cutting through public relations hype to explain the technology, the funding, and the practical impact.
             </p>
-            <p className="mt-3 text-sm text-brand-slate leading-relaxed">
-              Modeled after the editorial quality and analytical depth of publications such as MIT Technology Review and Bloomberg, we deliver rigorous reportage free from generic marketing hyperbole.
+            <p className="mt-2 text-xs sm:text-sm text-brand-slate leading-relaxed">
+              Inspired by the editorial rigor of publications like *MIT Technology Review* and *Bloomberg*, we prioritize verified facts, clear writing, and accessible explanations.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-subtle">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-softBlue text-brand-electric mb-4">
+          <div className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-softBlue text-brand-electric mb-3">
               <Users className="h-5 w-5" />
             </div>
-            <h2 className="font-editorial text-2xl font-bold text-brand-midnight">
+            <h2 className="font-editorial text-xl font-bold text-brand-midnight">
               Who We Serve
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-brand-slate">
+            <ul className="mt-2 space-y-2 text-xs sm:text-sm text-brand-slate">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-electric mt-0.5" />
-                <span><strong>Business Executives:</strong> Evaluating localized AI adoption and procurement.</span>
+                <span><strong>Business Leaders:</strong> Evaluating enterprise AI adoption and sovereign compliance.</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-electric mt-0.5" />
-                <span><strong>Institutional Investors:</strong> Tracking sovereign wealth flows and venture rounds.</span>
+                <span><strong>Investors:</strong> Tracking sovereign wealth flows, VC syndicates, and seed rounds.</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-electric mt-0.5" />
-                <span><strong>AI Researchers:</strong> Monitoring Arabic foundation model releases and benchmarks.</span>
+                <span><strong>Researchers & Engineers:</strong> Following Arabic model releases, benchmarks, and data centers.</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-electric mt-0.5" />
-                <span><strong>Founders & Startups:</strong> Navigating regional sandboxes and enterprise scaling.</span>
+                <span><strong>Curious Readers:</strong> Discovering how technology is reshaping everyday life in MENA.</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Editorial Principles */}
-        <div className="rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-subtle mb-12">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric mb-2">
+        {/* Editorial Standards */}
+        <div className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle mb-8">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-electric mb-1.5">
             <ShieldCheck className="h-4 w-4" />
             <span>Code of Ethics</span>
           </div>
-          <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-brand-midnight mb-6">
+          <h2 className="font-editorial text-xl sm:text-2xl font-bold text-brand-midnight mb-4">
             Our Editorial Standards & Verification Code
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {editorialPrinciples.map((ep, idx) => (
-              <div key={idx} className="rounded-xl border border-brand-border bg-brand-lightBg p-4">
-                <h3 className="font-editorial text-base font-bold text-brand-midnight">
+              <div key={idx} className="rounded-lg border border-brand-border bg-brand-lightBg p-3.5">
+                <h3 className="font-editorial text-sm font-bold text-brand-midnight">
                   {ep.title}
                 </h3>
-                <p className="mt-2 text-xs text-brand-slate leading-relaxed">
+                <p className="mt-1 text-xs text-brand-slate leading-relaxed">
                   {ep.description}
                 </p>
               </div>
@@ -182,29 +185,29 @@ export default function AboutPage() {
         </div>
 
         {/* Regional Bureaus */}
-        <div className="rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-subtle mb-12">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric mb-2">
+        <div className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle mb-8">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-electric mb-1.5">
             <Building className="h-4 w-4" />
-            <span>Ground Presence</span>
+            <span>Regional Desks</span>
           </div>
-          <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-brand-midnight mb-6">
-            Regional Editorial Bureaus
+          <h2 className="font-editorial text-xl sm:text-2xl font-bold text-brand-midnight mb-4">
+            Editorial Bureaus Across the Region
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {editorialBureaus.map((bureau, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-brand-border p-4 hover:border-brand-electric/50 transition-colors"
+                className="rounded-lg border border-brand-border p-3.5 hover:border-brand-electric/50 transition-colors"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="font-editorial text-base font-bold text-brand-midnight">
+                  <h3 className="font-editorial text-sm font-bold text-brand-midnight">
                     {bureau.city}
                   </h3>
                   <span className="text-xs font-semibold text-brand-electric">
                     {bureau.country}
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-brand-slate leading-relaxed">
+                <p className="mt-1 text-xs text-brand-slate leading-relaxed">
                   {bureau.focus}
                 </p>
               </div>
@@ -212,27 +215,27 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Contact CTA */}
-        <div className="rounded-2xl border border-brand-border bg-brand-deepNavy text-white p-8 text-center flex flex-col items-center">
-          <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-white">
-            Engage With Our Editorial Team
+        {/* Contact CTA - Compact */}
+        <div className="rounded-xl border border-brand-border bg-brand-deepNavy text-white p-6 text-center flex flex-col items-center">
+          <h2 className="font-editorial text-xl sm:text-2xl font-bold text-white">
+            Connect With Our Newsroom
           </h2>
-          <p className="mt-2 text-sm text-slate-300 max-w-xl">
-            Have a research study, sovereign deployment milestone, or confidential institutional tip to share with our journalists?
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-lg">
+            Have a research study, company milestone, or confidential institutional tip to share with our editorial staff?
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-brand-electric px-6 py-3 text-xs font-bold text-white hover:bg-brand-brightBlue transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-electric px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-brightBlue transition-colors"
             >
               <span>Contact Editorial Desk</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/news"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3 text-xs font-bold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-bold text-white hover:bg-white/10 transition-colors"
             >
-              <span>Explore Coverage Archive</span>
+              <span>Explore Coverage</span>
             </Link>
           </div>
         </div>

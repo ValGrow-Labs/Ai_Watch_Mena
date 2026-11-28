@@ -90,55 +90,60 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     filteredIndustries.length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-brand-midnight/70 p-4 pt-16 sm:pt-24 backdrop-blur-sm animate-fade-in">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search AI Watch MENA"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-brand-midnight/70 p-3 pt-12 sm:pt-20 backdrop-blur-sm animate-fade-in"
+      onClick={onClose}
+    >
       <div
-        className="relative w-full max-w-3xl overflow-hidden rounded-xl border border-brand-border bg-white shadow-2xl"
+        className="relative w-full max-w-2xl overflow-hidden rounded-xl border border-brand-border bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search Input Bar */}
-        <div className="flex items-center border-b border-brand-border px-4 py-3 sm:px-6">
-          <Search className="h-5 w-5 text-brand-slate" />
+        {/* Search Input Bar - Tight */}
+        <div className="flex items-center border-b border-brand-border px-4 py-2.5 sm:px-5">
+          <Search className="h-4 w-4 text-brand-slate shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search news, research, countries, national strategies, initiatives..."
-            className="ml-3 flex-1 bg-transparent text-base text-brand-darkText placeholder-slate-400 outline-none"
+            placeholder="Search news, research, countries, or topics..."
+            className="ml-2.5 flex-1 bg-transparent text-sm text-brand-darkText placeholder-slate-400 outline-none"
           />
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="mr-2 rounded p-1 text-brand-slate hover:bg-slate-100"
+              className="mr-1.5 rounded p-1 text-brand-slate hover:bg-slate-100"
               aria-label="Clear query"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
           )}
-          <kbd className="hidden rounded bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-500 sm:inline-block">
+          <kbd className="hidden rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 sm:inline-block">
             ESC
           </kbd>
           <button
             onClick={onClose}
-            className="ml-3 rounded p-1 text-slate-400 hover:text-brand-midnight sm:hidden"
+            className="ml-2 rounded p-1 text-slate-400 hover:text-brand-midnight sm:hidden"
             aria-label="Close search"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Results Container */}
-        <div className="max-h-[65vh] overflow-y-auto p-4 sm:p-6">
+        {/* Results Container - Clean padding */}
+        <div className="max-h-[60vh] overflow-y-auto p-4 sm:p-5">
           {!cleanQ ? (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand-slate">
-                Suggested Topics & Coverage
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-slate">
+                Popular Regional Searches
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {[
                   "Saudi $40B Fund",
                   "Falcon 3 LLM",
-                  "SDAIA ALLaM",
                   "Fanar Qatar",
                   "G42 Stargate",
                   "Healthcare AI",
@@ -148,57 +153,57 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   <button
                     key={term}
                     onClick={() => setQuery(term)}
-                    className="rounded-full border border-brand-border bg-brand-lightBg px-3 py-1.5 text-xs font-medium text-brand-darkText hover:border-brand-electric hover:bg-brand-softBlue hover:text-brand-electric transition-colors"
+                    className="rounded-full border border-brand-border bg-brand-lightBg px-2.5 py-1 text-xs font-medium text-brand-darkText hover:border-brand-electric hover:bg-brand-softBlue hover:text-brand-electric transition-colors"
                   >
                     {term}
                   </button>
                 ))}
               </div>
 
-              <div className="mt-6 border-t border-brand-border pt-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-slate">
+              <div className="mt-4 border-t border-brand-border pt-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-slate">
                   Browse Key Verticals
                 </p>
                 <div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <Link
                     href="/news"
                     onClick={onClose}
-                    className="flex items-center gap-2 rounded-lg border border-brand-border p-2.5 text-xs font-medium text-brand-darkText hover:bg-brand-softBlue hover:text-brand-electric"
+                    className="flex items-center gap-1.5 rounded-lg border border-brand-border p-2 text-xs font-medium text-brand-darkText hover:bg-brand-softBlue hover:text-brand-electric"
                   >
-                    <FileText className="h-4 w-4 text-brand-electric" />
+                    <FileText className="h-3.5 w-3.5 text-brand-electric" />
                     Latest News
                   </Link>
                   <Link
                     href="/research"
                     onClick={onClose}
-                    className="flex items-center gap-2 rounded-lg border border-brand-border p-2.5 text-xs font-medium text-brand-darkText hover:bg-brand-softBlue hover:text-brand-electric"
+                    className="flex items-center gap-1.5 rounded-lg border border-brand-border p-2 text-xs font-medium text-brand-darkText hover:bg-brand-softBlue hover:text-brand-electric"
                   >
-                    <FileText className="h-4 w-4 text-brand-electric" />
+                    <FileText className="h-3.5 w-3.5 text-brand-electric" />
                     AI Research
                   </Link>
                   <Link
                     href="/countries"
                     onClick={onClose}
-                    className="flex items-center gap-2 rounded-lg border border-brand-border p-2.5 text-xs font-medium text-brand-darkText hover:bg-brand-softBlue hover:text-brand-electric"
+                    className="flex items-center gap-1.5 rounded-lg border border-brand-border p-2 text-xs font-medium text-brand-darkText hover:bg-brand-softBlue hover:text-brand-electric"
                   >
-                    <Globe className="h-4 w-4 text-brand-electric" />
-                    8 MENA Countries
+                    <Globe className="h-3.5 w-3.5 text-brand-electric" />
+                    8 Countries
                   </Link>
                   <Link
                     href="/industry"
                     onClick={onClose}
-                    className="flex items-center gap-2 rounded-lg border border-brand-border p-2.5 text-xs font-medium text-brand-darkText hover:bg-brand-softBlue hover:text-brand-electric"
+                    className="flex items-center gap-1.5 rounded-lg border border-brand-border p-2 text-xs font-medium text-brand-darkText hover:bg-brand-softBlue hover:text-brand-electric"
                   >
-                    <Cpu className="h-4 w-4 text-brand-electric" />
-                    8 AI Industries
+                    <Cpu className="h-3.5 w-3.5 text-brand-electric" />
+                    8 Industries
                   </Link>
                 </div>
               </div>
             </div>
           ) : totalResults === 0 ? (
-            <div className="py-12 text-center">
-              <Search className="mx-auto h-10 w-10 text-slate-300" />
-              <p className="mt-3 text-sm font-semibold text-brand-darkText">
+            <div className="py-8 text-center">
+              <Search className="mx-auto h-8 w-8 text-slate-300" />
+              <p className="mt-2 text-sm font-semibold text-brand-darkText">
                 No matching results found for &ldquo;{query}&rdquo;
               </p>
               <p className="mt-1 text-xs text-brand-slate">
@@ -206,22 +211,22 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </p>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-4">
               {/* News Articles */}
               {filteredArticles.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-slate">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-brand-slate mb-1">
                     Articles & News ({filteredArticles.length})
                   </h4>
-                  <div className="mt-2 divide-y divide-brand-border">
+                  <div className="divide-y divide-brand-border/60">
                     {filteredArticles.map((article) => (
                       <Link
                         key={article.id}
                         href={`/news/${article.slug}`}
                         onClick={onClose}
-                        className="group flex flex-col py-2.5 transition-colors hover:text-brand-electric"
+                        className="group flex flex-col py-2 transition-colors hover:text-brand-electric"
                       >
-                        <div className="flex items-center gap-2 text-[11px] text-brand-slate">
+                        <div className="flex items-center gap-1.5 text-[10px] text-brand-slate">
                           <span className="font-semibold text-brand-electric">
                             {article.category}
                           </span>
@@ -230,12 +235,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           <span>•</span>
                           <span>{article.readTime}</span>
                         </div>
-                        <h5 className="font-editorial text-sm font-bold text-brand-midnight group-hover:text-brand-electric">
+                        <h5 className="font-editorial text-xs sm:text-sm font-bold text-brand-midnight group-hover:text-brand-electric">
                           {article.title}
                         </h5>
-                        <p className="line-clamp-1 text-xs text-brand-slate mt-0.5">
-                          {article.excerpt}
-                        </p>
                       </Link>
                     ))}
                   </div>
@@ -245,29 +247,26 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               {/* Research Reports */}
               {filteredResearch.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-slate">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-brand-slate mb-1">
                     Research & Briefings ({filteredResearch.length})
                   </h4>
-                  <div className="mt-2 divide-y divide-brand-border">
+                  <div className="divide-y divide-brand-border/60">
                     {filteredResearch.map((report) => (
                       <Link
                         key={report.id}
                         href={`/research/${report.slug}`}
                         onClick={onClose}
-                        className="group flex items-start justify-between py-2.5"
+                        className="group flex items-start justify-between py-2"
                       >
                         <div>
-                          <span className="text-[10px] font-bold uppercase text-brand-brightBlue">
+                          <span className="text-[9px] font-bold uppercase text-brand-brightBlue">
                             {report.category}
                           </span>
-                          <h5 className="text-sm font-semibold text-brand-midnight group-hover:text-brand-electric">
+                          <h5 className="text-xs sm:text-sm font-semibold text-brand-midnight group-hover:text-brand-electric">
                             {report.title}
                           </h5>
-                          <p className="line-clamp-1 text-xs text-brand-slate mt-0.5">
-                            {report.summary}
-                          </p>
                         </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 group-hover:text-brand-electric" />
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-brand-electric" />
                       </Link>
                     ))}
                   </div>
@@ -277,55 +276,26 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               {/* Countries */}
               {filteredCountries.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-slate">
-                    Country Profiles ({filteredCountries.length})
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-brand-slate mb-1.5">
+                    Country Dossiers ({filteredCountries.length})
                   </h4>
-                  <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {filteredCountries.map((c) => (
                       <Link
                         key={c.id}
                         href={`/countries/${c.slug}`}
                         onClick={onClose}
-                        className="flex items-center justify-between rounded-lg border border-brand-border p-2.5 hover:bg-brand-softBlue hover:border-brand-electric transition-colors"
+                        className="flex items-center justify-between rounded-lg border border-brand-border p-2 hover:bg-brand-softBlue hover:border-brand-electric transition-colors"
                       >
                         <div>
                           <div className="text-xs font-bold text-brand-midnight">
-                            {c.name} ({c.arabicName})
+                            {c.name} ({c.flagCode})
                           </div>
-                          <div className="text-[11px] text-brand-slate">
+                          <div className="text-[10px] text-brand-slate line-clamp-1">
                             {c.nationalStrategy.title}
                           </div>
                         </div>
-                        <ArrowRight className="h-4 w-4 text-brand-slate" />
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Industries */}
-              {filteredIndustries.length > 0 && (
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-slate">
-                    Industry Verticals ({filteredIndustries.length})
-                  </h4>
-                  <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {filteredIndustries.map((ind) => (
-                      <Link
-                        key={ind.id}
-                        href={`/industry/${ind.slug}`}
-                        onClick={onClose}
-                        className="flex items-center justify-between rounded-lg border border-brand-border p-2.5 hover:bg-brand-softBlue hover:border-brand-electric transition-colors"
-                      >
-                        <div>
-                          <div className="text-xs font-bold text-brand-midnight">
-                            {ind.title}
-                          </div>
-                          <div className="text-[11px] text-brand-slate line-clamp-1">
-                            {ind.shortDescription}
-                          </div>
-                        </div>
-                        <ArrowRight className="h-4 w-4 text-brand-slate" />
+                        <ArrowRight className="h-3.5 w-3.5 text-brand-slate" />
                       </Link>
                     ))}
                   </div>
@@ -336,9 +306,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         </div>
 
         {/* Footer info */}
-        <div className="flex items-center justify-between border-t border-brand-border bg-slate-50 px-4 py-2.5 text-[11px] text-brand-slate sm:px-6">
+        <div className="flex items-center justify-between border-t border-brand-border bg-slate-50 px-4 py-2 text-[11px] text-brand-slate">
           <span>AI Watch MENA Intelligence Index</span>
-          <span>Press ESC to dismiss</span>
+          <span>Press ESC to close</span>
         </div>
       </div>
     </div>

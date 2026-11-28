@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ARTICLES_DATA } from "@/data/articles";
 import { NewsCategory } from "@/types";
 import ArticleCard from "@/components/ArticleCard";
-import { ArrowRight, Filter } from "lucide-react";
+import { ArrowRight, Filter, Sparkles } from "lucide-react";
 
 const CATEGORIES: ("All" | NewsCategory)[] = [
   "All",
@@ -26,36 +26,42 @@ export default function LatestNewsSection() {
       : ARTICLES_DATA.filter((a) => a.category === selectedCategory).slice(0, 6);
 
   return (
-    <section className="py-16 sm:py-20 bg-brand-lightBg border-t border-brand-border">
+    <section
+      aria-labelledby="latest-news-heading"
+      className="py-10 sm:py-14 bg-brand-lightBg border-t border-brand-border"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-brand-border pb-6">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 border-b border-brand-border pb-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric">
               <span className="flex h-2 w-2 rounded-full bg-brand-electric" />
-              <span>Continuous Coverage</span>
+              <span>Continuous Editorial Coverage</span>
             </div>
-            <h2 className="mt-2 font-editorial text-3xl sm:text-4xl font-bold text-brand-midnight">
+            <h2
+              id="latest-news-heading"
+              className="mt-1.5 font-editorial text-2xl sm:text-3xl font-bold text-brand-midnight"
+            >
               Latest AI Developments
             </h2>
-            <p className="mt-2 text-sm text-brand-slate max-w-xl">
-              Real-time reporting on frontier model deployments, sovereign cloud frameworks, regulatory mandates, and enterprise applications across MENA.
+            <p className="mt-1 text-xs sm:text-sm text-brand-slate max-w-xl">
+              Frontier models, clean-energy data centers, government regulations, and startup funding across the MENA region.
             </p>
           </div>
 
           <Link
             href="/news"
-            className="inline-flex items-center gap-1.5 font-bold text-sm text-brand-electric hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm text-brand-electric hover:underline shrink-0"
           >
             <span>View All News ({ARTICLES_DATA.length})</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          <span className="flex items-center gap-1 text-xs font-semibold text-brand-slate mr-1 hidden sm:flex">
-            <Filter className="h-3.5 w-3.5" />
+        {/* Category Filter Pills - Responsive, accessible */}
+        <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <span className="flex items-center gap-1 text-xs font-semibold text-brand-slate mr-1 hidden sm:flex shrink-0">
+            <Filter className="h-3 w-3" />
             Filter:
           </span>
           {CATEGORIES.map((cat) => {
@@ -64,11 +70,12 @@ export default function LatestNewsSection() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                className={`shrink-0 rounded-full px-3.5 py-1 text-xs font-semibold transition-all ${
                   isSelected
-                    ? "bg-brand-midnight text-white shadow-sm"
+                    ? "bg-brand-midnight text-white shadow-sm ring-1 ring-brand-electric"
                     : "border border-brand-border bg-white text-brand-darkText hover:border-brand-electric hover:bg-brand-softBlue hover:text-brand-electric"
                 }`}
+                aria-pressed={isSelected}
               >
                 {cat}
               </button>
@@ -77,20 +84,20 @@ export default function LatestNewsSection() {
         </div>
 
         {/* News Grid */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredArticles.map((article) => (
             <ArticleCard key={article.id} article={article} variant="standard" />
           ))}
         </div>
 
-        {/* Bottom CTA Bar */}
-        <div className="mt-12 text-center">
+        {/* Bottom CTA */}
+        <div className="mt-8 text-center">
           <Link
             href="/news"
-            className="inline-flex items-center gap-2 rounded-lg border border-brand-border bg-white px-8 py-3 text-sm font-bold text-brand-midnight shadow-subtle hover:border-brand-electric hover:bg-brand-softBlue hover:text-brand-electric transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg border border-brand-border bg-white px-6 py-2.5 text-xs sm:text-sm font-bold text-brand-midnight shadow-subtle hover:border-brand-electric hover:bg-brand-softBlue hover:text-brand-electric transition-colors"
           >
             <span>Explore Complete AI News Archive</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>

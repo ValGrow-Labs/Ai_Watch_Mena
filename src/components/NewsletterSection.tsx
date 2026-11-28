@@ -16,13 +16,12 @@ export default function NewsletterSection() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email || !emailRegex.test(email)) {
       setStatus("error");
-      setErrorMessage("Please enter a valid business or academic email address.");
+      setErrorMessage("Please enter a valid work or academic email address.");
       return;
     }
 
     setStatus("loading");
 
-    // Real client-side subscription record persistence
     setTimeout(() => {
       try {
         const stored = localStorage.getItem("ai_watch_subscribers");
@@ -35,78 +34,83 @@ export default function NewsletterSection() {
       } catch (err) {
         setStatus("success");
       }
-    }, 500);
+    }, 450);
   };
 
   return (
-    <section className="relative overflow-hidden bg-brand-deepNavy py-16 sm:py-20 text-white">
-      {/* Background technology pattern subtle overlay */}
-      <div className="absolute inset-0 bg-[radial-gradient(#2878F0_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
+    <section
+      aria-labelledby="newsletter-heading"
+      className="relative overflow-hidden bg-brand-deepNavy py-10 sm:py-14 text-white border-t border-white/10"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(#2878F0_1px,transparent_1px)] [background-size:20px_20px] opacity-10 pointer-events-none" />
 
-      <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-brand-electric/30 bg-brand-electric/10 px-3.5 py-1 text-xs font-semibold text-brand-brightBlue">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>The Definitive Gulf & MENA AI Intelligence Briefing</span>
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-electric/30 bg-brand-electric/15 px-3 py-0.5 text-xs font-semibold text-brand-brightBlue">
+          <Sparkles className="h-3 w-3" />
+          <span>The Regional AI Intelligence Briefing</span>
         </div>
 
-        <h2 className="mt-4 font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+        <h2
+          id="newsletter-heading"
+          className="mt-3 font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-snug"
+        >
           Stay Ahead of the AI Revolution.
         </h2>
 
-        <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed">
-          Get the latest AI developments, research, and business insights from across the MENA region delivered to your inbox.
+        <p className="mt-2.5 max-w-xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Get the latest AI developments, research, and business insights from across the MENA region delivered straight to your inbox.
         </p>
 
         {status === "success" ? (
-          <div className="mt-8 rounded-2xl border border-emerald-500/40 bg-emerald-950/40 p-8 backdrop-blur-sm animate-fade-in">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
-              <CheckCircle2 className="h-7 w-7" />
+          <div className="mt-6 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-6 backdrop-blur-sm animate-fade-in">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+              <CheckCircle2 className="h-6 w-6" />
             </div>
-            <h3 className="mt-3 font-editorial text-xl font-bold text-white">
-              You are now subscribed to AI Watch MENA.
+            <h3 className="mt-2.5 font-editorial text-lg font-bold text-white">
+              Subscription Confirmed
             </h3>
-            <p className="mt-2 text-sm text-slate-300">
-              A verification dispatch has been registered for <span className="font-semibold text-brand-brightBlue">{email}</span>. You will receive the next {frequency} briefing.
+            <p className="mt-1 text-xs text-slate-300">
+              You are registered with <span className="font-semibold text-brand-brightBlue">{email}</span>. You will receive the next {frequency} briefing.
             </p>
             <button
               onClick={() => {
                 setStatus("idle");
                 setEmail("");
               }}
-              className="mt-5 text-xs text-brand-brightBlue underline hover:text-white"
+              className="mt-3 text-xs text-brand-brightBlue underline hover:text-white"
             >
-              Register another email
+              Subscribe another email
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-8 max-w-xl mx-auto space-y-4">
+          <form onSubmit={handleSubmit} className="mt-6 max-w-lg mx-auto space-y-3">
             <div className="flex flex-col sm:flex-row gap-2">
               <div className="relative flex-1">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                   <Mail className="h-4 w-4" />
                 </div>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your professional or academic email"
+                  placeholder="name@company.com"
                   required
-                  className="w-full rounded-lg border border-white/20 bg-white/10 pl-10 pr-4 py-3 text-sm text-white placeholder-slate-400 backdrop-blur-sm outline-none focus:border-brand-electric focus:bg-white/15 focus:ring-1 focus:ring-brand-electric transition-all"
+                  className="w-full rounded-lg border border-white/20 bg-white/10 pl-9 pr-3 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 backdrop-blur-sm outline-none focus:border-brand-electric focus:bg-white/15 focus:ring-1 focus:ring-brand-electric transition-all"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="rounded-lg bg-brand-electric px-6 py-3 text-sm font-bold text-white hover:bg-brand-brightBlue transition-colors shadow-md disabled:opacity-75 shrink-0"
+                className="rounded-lg bg-brand-electric px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-brand-brightBlue transition-colors shadow-sm disabled:opacity-75 shrink-0"
               >
-                {status === "loading" ? "Subscribing..." : "Subscribe Now"}
+                {status === "loading" ? "Subscribing..." : "Subscribe Free"}
               </button>
             </div>
 
             {/* Frequency Selector */}
-            <div className="flex items-center justify-center gap-6 text-xs text-slate-300 pt-1">
-              <label className="flex items-center gap-2 cursor-pointer">
+            <div className="flex items-center justify-center gap-5 text-xs text-slate-300 pt-0.5">
+              <label className="flex items-center gap-1.5 cursor-pointer">
                 <input
                   type="radio"
                   name="freq"
@@ -116,7 +120,7 @@ export default function NewsletterSection() {
                 />
                 <span>Weekly Executive Digest</span>
               </label>
-              <label className="flex items-center gap-2 cursor-pointer">
+              <label className="flex items-center gap-1.5 cursor-pointer">
                 <input
                   type="radio"
                   name="freq"
@@ -129,17 +133,17 @@ export default function NewsletterSection() {
             </div>
 
             {status === "error" && (
-              <div className="flex items-center justify-center gap-2 rounded-lg bg-red-900/40 border border-red-500/40 p-2.5 text-xs text-red-200">
+              <div className="flex items-center justify-center gap-2 rounded-lg bg-red-900/40 border border-red-500/40 p-2 text-xs text-red-200">
                 <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             {/* Privacy Statement */}
-            <div className="flex items-center justify-center gap-2 text-xs text-slate-400 pt-2">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 pt-1">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
               <span>
-                Strict privacy. Zero third-party sharing. Cancel subscription anytime with one click.
+                Zero spam. Strict privacy. Unsubscribe anytime with one click.
               </span>
             </div>
           </form>

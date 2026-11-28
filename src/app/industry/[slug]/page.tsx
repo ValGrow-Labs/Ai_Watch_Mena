@@ -11,14 +11,7 @@ import {
   ArrowLeft,
   ChevronRight,
   Shield,
-  Activity,
-  DollarSign,
-  Building2,
-  Zap,
-  GraduationCap,
-  Truck,
-  Landmark,
-  Wrench,
+  Lightbulb,
   AlertCircle,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -42,6 +35,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${industry.title} in MENA: AI Adoption & Trends | AI Watch MENA`,
     description: industry.fullOverview,
+    alternates: {
+      canonical: `https://aiwatchmena.com/industry/${industry.slug}`,
+    },
+    openGraph: {
+      title: `${industry.title} AI Transformation in MENA | AI Watch MENA`,
+      description: industry.fullOverview,
+      url: `https://aiwatchmena.com/industry/${industry.slug}`,
+      siteName: "AI WATCH MENA",
+    },
   };
 }
 
@@ -58,16 +60,16 @@ export default function IndustryDetailPage({ params }: PageProps) {
   );
 
   return (
-    <div className="min-h-screen bg-brand-lightBg pb-20">
-      {/* Breadcrumb Header */}
-      <div className="border-b border-brand-border bg-white py-4">
+    <div className="min-h-screen bg-brand-lightBg pb-16">
+      {/* Breadcrumb Header - Tight */}
+      <div className="border-b border-brand-border bg-white py-3">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-brand-slate">
-            <Link href="/" className="hover:text-brand-electric">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-brand-slate">
+            <Link href="/" className="hover:text-brand-electric transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3 w-3" />
-            <Link href="/industry" className="hover:text-brand-electric">
+            <Link href="/industry" className="hover:text-brand-electric transition-colors">
               Industry Spotlight
             </Link>
             <ChevronRight className="h-3 w-3" />
@@ -76,32 +78,32 @@ export default function IndustryDetailPage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Hero Header */}
-      <section className="bg-brand-midnight text-white py-12 sm:py-16">
+      {/* Hero Header - Tightened spacing */}
+      <section className="bg-brand-midnight text-white py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-brand-brightBlue mb-3">
-                <Layers className="h-3.5 w-3.5" />
-                <span>Macroeconomic Sector Dossier</span>
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-brand-brightBlue mb-2">
+                <Layers className="h-3 w-3" />
+                <span>Sector Intelligence Dossier</span>
               </div>
-              <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight">
+              <h1 className="font-editorial text-2xl sm:text-4xl font-bold text-white tracking-tight">
                 {industry.title}
               </h1>
-              <p className="text-sm text-slate-300 font-medium mt-1">
+              <p className="text-xs text-slate-300 font-medium mt-0.5">
                 {industry.arabicTitle}
               </p>
-              <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
                 {industry.shortDescription}
               </p>
             </div>
 
             {industry.marketSizeProjection && (
-              <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-center shrink-0">
-                <span className="text-[11px] font-mono uppercase text-brand-brightBlue block">
-                  Regional Economic Projection
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-center shrink-0">
+                <span className="text-[10px] font-mono uppercase text-brand-brightBlue block">
+                  Regional Economic Outlook
                 </span>
-                <div className="text-xl sm:text-2xl font-black text-white mt-1">
+                <div className="text-lg sm:text-xl font-black text-white mt-0.5">
                   {industry.marketSizeProjection}
                 </div>
               </div>
@@ -110,45 +112,45 @@ export default function IndustryDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Main Column */}
-          <div className="lg:col-span-8 space-y-10">
-            {/* Overview */}
-            <section aria-labelledby="overview-heading" className="rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-subtle">
-              <h2 id="overview-heading" className="font-editorial text-2xl font-bold text-brand-midnight border-b border-brand-border pb-3">
-                Strategic Sector Overview
+          <div className="lg:col-span-8 space-y-6">
+            {/* Overview Card */}
+            <section aria-labelledby="overview-heading" className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle">
+              <h2 id="overview-heading" className="font-editorial text-xl font-bold text-brand-midnight border-b border-brand-border pb-2.5">
+                Sector Overview
               </h2>
-              <p className="mt-4 text-base text-brand-darkText leading-relaxed">
+              <p className="mt-3 text-xs sm:text-sm text-brand-darkText leading-relaxed">
                 {industry.fullOverview}
               </p>
-              <p className="mt-3 text-base text-brand-slate leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-brand-slate leading-relaxed">
                 {industry.regionalTransformation}
               </p>
             </section>
 
-            {/* Key Use Cases */}
-            <section aria-labelledby="usecases-heading" className="rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-subtle">
-              <h2 id="usecases-heading" className="font-editorial text-2xl font-bold text-brand-midnight mb-6">
+            {/* Key Real-World Deployments */}
+            <section aria-labelledby="usecases-heading" className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle">
+              <h2 id="usecases-heading" className="font-editorial text-xl font-bold text-brand-midnight mb-4">
                 Leading Real-World AI Deployments
               </h2>
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {industry.keyUseCases.map((uc, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-brand-border bg-brand-lightBg p-5"
+                    className="rounded-lg border border-brand-border bg-brand-lightBg p-4"
                   >
                     <div className="flex items-center justify-between text-xs font-bold text-brand-electric mb-1">
                       <span>Deployment Pattern #{idx + 1}</span>
-                      <span className="text-brand-slate font-medium">Verified Case</span>
+                      <span className="text-brand-slate font-medium text-[11px]">Verified Deployment</span>
                     </div>
-                    <h3 className="font-editorial text-lg font-bold text-brand-midnight">
+                    <h3 className="font-editorial text-base font-bold text-brand-midnight">
                       {uc.title}
                     </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-brand-slate leading-relaxed">
+                    <p className="mt-1 text-xs text-brand-slate leading-relaxed">
                       {uc.description}
                     </p>
-                    <div className="mt-3 rounded-lg bg-white p-3 border border-brand-border text-xs">
+                    <div className="mt-2.5 rounded bg-white p-2.5 border border-brand-border text-xs">
                       <strong className="text-brand-midnight">Regional Example:</strong>{" "}
                       <span className="text-brand-darkText">{uc.regionalExample}</span>
                     </div>
@@ -160,15 +162,15 @@ export default function IndustryDetailPage({ params }: PageProps) {
             {/* Related News Dispatches */}
             {industryNews.length > 0 && (
               <section aria-labelledby="related-news-heading">
-                <div className="flex items-center justify-between mb-6">
-                  <h2 id="related-news-heading" className="font-editorial text-2xl font-bold text-brand-midnight">
-                    Latest Dispatches in {industry.title}
+                <div className="flex items-center justify-between mb-4">
+                  <h2 id="related-news-heading" className="font-editorial text-xl font-bold text-brand-midnight">
+                    Dispatches in {industry.title}
                   </h2>
                   <Link href="/news" className="text-xs font-bold text-brand-electric hover:underline">
-                    View All
+                    View All News
                   </Link>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {industryNews.map((article) => (
                     <ArticleCard key={article.id} article={article} variant="standard" />
                   ))}
@@ -176,32 +178,32 @@ export default function IndustryDetailPage({ params }: PageProps) {
               </section>
             )}
 
-            {/* Regulatory & Technical Challenges */}
-            <section aria-labelledby="challenges-heading" className="rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-subtle">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">
+            {/* Bottlenecks and Horizon Outlook */}
+            <section aria-labelledby="challenges-heading" className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600 mb-1.5">
                 <AlertCircle className="h-4 w-4" />
                 <span>Sectoral Bottlenecks & Horizon Outlook</span>
               </div>
-              <h2 id="challenges-heading" className="font-editorial text-xl font-bold text-brand-midnight">
-                Challenges & Strategic Outlook
+              <h2 id="challenges-heading" className="font-editorial text-lg font-bold text-brand-midnight">
+                Challenges & Strategic Horizon
               </h2>
-              <p className="mt-3 text-sm text-brand-darkText leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-brand-darkText leading-relaxed">
                 {industry.challengesAndOutlook}
               </p>
             </section>
           </div>
 
           {/* Sidebar */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="lg:col-span-4 space-y-5">
             {/* Leading National Initiatives */}
-            <div className="rounded-2xl border border-brand-border bg-white p-6 shadow-subtle">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">
+            <div className="rounded-xl border border-brand-border bg-white p-5 shadow-subtle">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-2.5">
                 Flagship Regional Initiatives
               </h3>
               <div className="space-y-2">
                 {industry.leadingInitiatives.map((init, idx) => (
                   <div key={idx} className="flex items-start gap-2 text-xs text-brand-darkText">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-electric mt-0.5" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand-electric mt-0.5" />
                     <span className="font-medium">{init}</span>
                   </div>
                 ))}
@@ -209,11 +211,11 @@ export default function IndustryDetailPage({ params }: PageProps) {
             </div>
 
             {/* Other Industries Navigation */}
-            <div className="rounded-2xl border border-brand-border bg-white p-6 shadow-subtle">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">
+            <div className="rounded-xl border border-brand-border bg-white p-5 shadow-subtle">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-2.5">
                 All 8 Industry Verticals
               </h3>
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {INDUSTRIES_DATA.filter((i) => i.id !== industry.id).map((other) => (
                   <Link
                     key={other.id}

@@ -16,7 +16,7 @@ import {
   ArrowLeft,
   ChevronRight,
   Shield,
-  FileText,
+  Lightbulb,
 } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -39,6 +39,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${country.name} AI Strategy, Policies & News | AI Watch MENA`,
     description: country.overview,
+    alternates: {
+      canonical: `https://aiwatchmena.com/countries/${country.slug}`,
+    },
+    openGraph: {
+      title: `${country.name} AI Strategy & Ecosystem | AI Watch MENA`,
+      description: country.overview,
+      url: `https://aiwatchmena.com/countries/${country.slug}`,
+      siteName: "AI WATCH MENA",
+    },
   };
 }
 
@@ -58,16 +67,16 @@ export default function CountryDetailPage({ params }: PageProps) {
   );
 
   return (
-    <div className="min-h-screen bg-brand-lightBg pb-20">
-      {/* Breadcrumb Header */}
-      <div className="border-b border-brand-border bg-white py-4">
+    <div className="min-h-screen bg-brand-lightBg pb-16">
+      {/* Breadcrumb Header - Tight */}
+      <div className="border-b border-brand-border bg-white py-3">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-brand-slate">
-            <Link href="/" className="hover:text-brand-electric">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-brand-slate">
+            <Link href="/" className="hover:text-brand-electric transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3 w-3" />
-            <Link href="/countries" className="hover:text-brand-electric">
+            <Link href="/countries" className="hover:text-brand-electric transition-colors">
               Country Watch
             </Link>
             <ChevronRight className="h-3 w-3" />
@@ -76,35 +85,35 @@ export default function CountryDetailPage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Hero Header */}
-      <section className="bg-brand-midnight text-white py-12 sm:py-16">
+      {/* Hero Header - Tightened spacing */}
+      <section className="bg-brand-midnight text-white py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div>
-              <div className="flex items-center gap-3">
-                <span className="text-4xl">{country.flagCode}</span>
+              <div className="flex items-center gap-2.5">
+                <span className="text-3xl">{country.flagCode}</span>
                 <div>
-                  <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight">
+                  <h1 className="font-editorial text-2xl sm:text-4xl font-bold text-white tracking-tight">
                     {country.name}
                   </h1>
-                  <p className="text-sm text-brand-brightBlue font-medium mt-1">
+                  <p className="text-xs text-brand-brightBlue font-medium mt-0.5">
                     {country.arabicName} • Capital: {country.capital}
                   </p>
                 </div>
               </div>
-              <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
                 {country.heroTagline}
               </p>
             </div>
 
             {/* Quick Country Stats */}
-            <div className="grid grid-cols-2 gap-3 shrink-0">
+            <div className="grid grid-cols-2 gap-2.5 shrink-0">
               {country.stats.map((s, idx) => (
-                <div key={idx} className="rounded-xl border border-white/10 bg-white/5 p-4 text-center">
-                  <div className="text-xl sm:text-2xl font-black text-brand-brightBlue">
+                <div key={idx} className="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                  <div className="text-lg sm:text-xl font-black text-brand-brightBlue">
                     {s.value}
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-1">{s.label}</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -112,30 +121,40 @@ export default function CountryDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Main Dossier Column (8 columns) */}
-          <div className="lg:col-span-8 space-y-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Main Dossier Column */}
+          <div className="lg:col-span-8 space-y-6">
+            {/* Overview Card */}
+            <section aria-labelledby="overview-heading" className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle">
+              <h2 id="overview-heading" className="font-editorial text-xl font-bold text-brand-midnight border-b border-brand-border pb-2.5">
+                Overview & Regional Position
+              </h2>
+              <p className="mt-3 text-xs sm:text-sm text-brand-darkText leading-relaxed">
+                {country.overview}
+              </p>
+            </section>
+
             {/* National AI Strategy Blueprint */}
-            <section aria-labelledby="strategy-heading" className="rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-subtle">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric">
+            <section aria-labelledby="strategy-heading" className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-electric">
                 <Landmark className="h-4 w-4" />
                 <span>Statutory Policy Framework</span>
               </div>
-              <h2 id="strategy-heading" className="mt-2 font-editorial text-2xl sm:text-3xl font-bold text-brand-midnight">
+              <h2 id="strategy-heading" className="mt-1.5 font-editorial text-xl sm:text-2xl font-bold text-brand-midnight">
                 {country.nationalStrategy.title}
               </h2>
-              <p className="mt-1 text-xs text-brand-slate">
-                Governing Authority: <strong className="text-brand-darkText">{country.nationalStrategy.leadAgency}</strong> (Launched {country.nationalStrategy.yearLaunched})
+              <p className="mt-0.5 text-xs text-brand-slate">
+                Governing Authority: <strong className="text-brand-darkText">{country.nationalStrategy.leadAgency}</strong> ({country.nationalStrategy.yearLaunched})
               </p>
 
-              <div className="mt-6">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate">
-                  Strategic Policy Mandates
+              <div className="mt-4">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-2">
+                  Key Strategic Mandates
                 </h3>
-                <div className="mt-3 space-y-2.5">
+                <div className="space-y-2">
                   {country.nationalStrategy.primaryGoals.map((goal, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-sm text-brand-darkText">
+                    <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-brand-darkText">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-electric mt-0.5" />
                       <span className="leading-relaxed">{goal}</span>
                     </div>
@@ -145,30 +164,30 @@ export default function CountryDetailPage({ params }: PageProps) {
             </section>
 
             {/* Key Government & Sovereign Initiatives */}
-            <section aria-labelledby="initiatives-heading" className="rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-subtle">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric">
+            <section aria-labelledby="initiatives-heading" className="rounded-xl border border-brand-border bg-white p-5 sm:p-6 shadow-subtle">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-electric">
                 <Cpu className="h-4 w-4" />
                 <span>Verified Programs & Compute Nodes</span>
               </div>
-              <h2 id="initiatives-heading" className="mt-2 font-editorial text-2xl font-bold text-brand-midnight mb-6">
+              <h2 id="initiatives-heading" className="mt-1.5 font-editorial text-xl sm:text-2xl font-bold text-brand-midnight mb-4">
                 Key Initiatives & Sovereign Deployments
               </h2>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {country.keyInitiatives.map((init, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-brand-border p-4 hover:border-brand-electric/50 transition-colors bg-slate-50/50"
+                    className="rounded-lg border border-brand-border p-3.5 hover:border-brand-electric/50 transition-colors bg-slate-50/50"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <h3 className="font-editorial text-lg font-bold text-brand-midnight">
+                      <h3 className="font-editorial text-base font-bold text-brand-midnight">
                         {init.title}
                       </h3>
-                      <span className="rounded bg-brand-softBlue px-2.5 py-0.5 text-xs font-bold text-brand-electric shrink-0">
+                      <span className="rounded bg-brand-softBlue px-2 py-0.5 text-xs font-bold text-brand-electric shrink-0">
                         {init.organization}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs sm:text-sm text-brand-slate leading-relaxed">
+                    <p className="mt-1 text-xs text-brand-slate leading-relaxed">
                       {init.description}
                     </p>
                   </div>
@@ -178,13 +197,13 @@ export default function CountryDetailPage({ params }: PageProps) {
 
             {/* Latest News from this country */}
             <section aria-labelledby="news-heading">
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 id="news-heading" className="font-editorial text-2xl font-bold text-brand-midnight">
-                    Latest AI Reporting: {country.name}
+                  <h2 id="news-heading" className="font-editorial text-xl sm:text-2xl font-bold text-brand-midnight">
+                    Latest Dispatches: {country.name}
                   </h2>
-                  <p className="text-xs text-brand-slate mt-1">
-                    Verified dispatches and infrastructure updates
+                  <p className="text-xs text-brand-slate">
+                    Verified reporting and infrastructure updates
                   </p>
                 </div>
                 <Link
@@ -196,14 +215,14 @@ export default function CountryDetailPage({ params }: PageProps) {
               </div>
 
               {countryNews.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {countryNews.map((article) => (
                     <ArticleCard key={article.id} article={article} variant="standard" />
                   ))}
                 </div>
               ) : (
-                <div className="rounded-xl border border-brand-border bg-white p-8 text-center text-sm text-brand-slate">
-                  Continuous reporting for {country.name} is aggregated into our regional bureau dispatches.
+                <div className="rounded-xl border border-brand-border bg-white p-6 text-center text-xs text-brand-slate">
+                  Continuous reporting for {country.name} is aggregated in our regional news desk.
                 </div>
               )}
             </section>
@@ -211,8 +230,8 @@ export default function CountryDetailPage({ params }: PageProps) {
             {/* Investment Updates for this country */}
             {countryInvestments.length > 0 && (
               <section aria-labelledby="investments-heading">
-                <h2 id="investments-heading" className="font-editorial text-2xl font-bold text-brand-midnight mb-4">
-                  Verified Venture & Sovereign Allocations
+                <h2 id="investments-heading" className="font-editorial text-xl sm:text-2xl font-bold text-brand-midnight mb-3">
+                  Verified Venture & Sovereign Deals
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {countryInvestments.map((deal) => (
@@ -223,20 +242,20 @@ export default function CountryDetailPage({ params }: PageProps) {
             )}
           </div>
 
-          {/* Right Sidebar: Institutions & Quick Nav (4 columns) */}
-          <div className="lg:col-span-4 space-y-6">
+          {/* Right Sidebar */}
+          <div className="lg:col-span-4 space-y-5">
             {/* Top Academic & Research Institutions */}
-            <div className="rounded-2xl border border-brand-border bg-white p-6 shadow-subtle">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric mb-3">
+            <div className="rounded-xl border border-brand-border bg-white p-5 shadow-subtle">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-electric mb-2">
                 <Building className="h-4 w-4" />
                 <span>Premier Research Hubs</span>
               </div>
-              <h3 className="font-editorial text-lg font-bold text-brand-midnight mb-4">
+              <h3 className="font-editorial text-base font-bold text-brand-midnight mb-3">
                 Academic & Technology Centers
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {country.topInstitutions.map((inst, idx) => (
-                  <div key={idx} className="rounded-lg border border-brand-border p-3">
+                  <div key={idx} className="rounded-lg border border-brand-border p-2.5">
                     <div className="flex items-center justify-between">
                       <div className="font-bold text-xs text-brand-midnight">{inst.name}</div>
                       <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-semibold text-slate-600">
@@ -251,16 +270,16 @@ export default function CountryDetailPage({ params }: PageProps) {
               </div>
             </div>
 
-            {/* Priority Economic Verticals */}
-            <div className="rounded-2xl border border-brand-border bg-white p-6 shadow-subtle">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">
+            {/* Priority Verticals */}
+            <div className="rounded-xl border border-brand-border bg-white p-5 shadow-subtle">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-2">
                 Priority AI Sectors
               </h3>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {country.featuredSectors.map((sector) => (
                   <span
                     key={sector}
-                    className="rounded-lg bg-brand-softBlue px-3 py-1.5 text-xs font-semibold text-brand-electric"
+                    className="rounded-lg bg-brand-softBlue px-2.5 py-1 text-xs font-semibold text-brand-electric"
                   >
                     {sector}
                   </span>
@@ -269,11 +288,11 @@ export default function CountryDetailPage({ params }: PageProps) {
             </div>
 
             {/* Other Countries Selector */}
-            <div className="rounded-2xl border border-brand-border bg-white p-6 shadow-subtle">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">
-                Other Monitored MENA Nations
+            <div className="rounded-xl border border-brand-border bg-white p-5 shadow-subtle">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-2">
+                Other Monitored Nations
               </h3>
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {COUNTRIES_DATA.filter((c) => c.id !== country.id).map((other) => (
                   <Link
                     key={other.id}
@@ -293,7 +312,7 @@ export default function CountryDetailPage({ params }: PageProps) {
                 <Shield className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Verified Intelligence Guarantee</span>
               </div>
-              All strategy directives and program budgets are compiled directly from national gazettes, ministerial releases, and audited sovereign fund statements.
+              Strategy directives and program budgets are compiled from national gazettes, ministerial releases, and audited sovereign statements.
             </div>
           </div>
         </div>

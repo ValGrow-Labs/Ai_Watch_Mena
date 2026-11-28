@@ -1,12 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#101B2D",
+};
+
 export const metadata: Metadata = {
-  title: "AI WATCH MENA — Tracking Artificial Intelligence Across the Middle East",
+  metadataBase: new URL("https://aiwatchmena.com"),
+  title: {
+    default: "AI WATCH MENA — Tracking Artificial Intelligence Across the Middle East",
+    template: "%s | AI WATCH MENA",
+  },
   description:
-    "The premier news and research intelligence platform tracking sovereign artificial intelligence, Arabic foundation models, compute infrastructure, and venture investments across Saudi Arabia, UAE, Qatar, Egypt, and the MENA region.",
+    "The premier independent news and research platform tracking sovereign artificial intelligence, Arabic foundation models, clean-energy compute infrastructure, and venture investments across Saudi Arabia, UAE, Qatar, Egypt, and the MENA region.",
   keywords: [
     "AI Watch MENA",
     "Middle East Artificial Intelligence",
@@ -19,6 +30,22 @@ export const metadata: Metadata = {
     "GCC AI Investments",
   ],
   authors: [{ name: "AI Watch MENA Editorial Intelligence Unit" }],
+  creator: "AI Watch MENA",
+  publisher: "AI Watch MENA",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: "https://aiwatchmena.com",
+  },
   openGraph: {
     title: "AI WATCH MENA — Tracking Artificial Intelligence Across the Middle East",
     description:
@@ -41,6 +68,46 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Global Schema.org JSON-LD
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://aiwatchmena.com/#website",
+        url: "https://aiwatchmena.com",
+        name: "AI WATCH MENA",
+        description: "Tracking Artificial Intelligence Across the Middle East",
+        potentialAction: [
+          {
+            "@type": "SearchAction",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate: "https://aiwatchmena.com/news?q={search_term_string}",
+            },
+            "query-input": "required name=search_term_string",
+          },
+        ],
+      },
+      {
+        "@type": "NewsMediaOrganization",
+        "@id": "https://aiwatchmena.com/#organization",
+        name: "AI WATCH MENA",
+        url: "https://aiwatchmena.com",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://aiwatchmena.com/logo.png",
+          caption: "AI WATCH MENA Logo",
+        },
+        sameAs: [
+          "https://x.com",
+          "https://linkedin.com",
+          "https://youtube.com",
+        ],
+      },
+    ],
+  };
+
   return (
     <html lang="en">
       <head>
@@ -53,6 +120,10 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-brand-lightBg text-brand-darkText antialiased">

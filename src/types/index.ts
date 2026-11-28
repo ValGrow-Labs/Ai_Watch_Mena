@@ -50,6 +50,7 @@ export interface NewsArticle {
   readTime: string;
   imageUrl: string;
   imageCaption?: string;
+  inSimpleTerms?: string;
   isHeroFeatured?: boolean;
   isTopStory?: boolean;
   isTrending?: boolean;
