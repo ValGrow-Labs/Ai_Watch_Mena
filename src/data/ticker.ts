@@ -1,0 +1,60 @@
+import { TickerItem } from "@/types";
+
+export const TICKER_ITEMS_DATA: TickerItem[] = [
+  {
+    id: "ticker-1",
+    headline: "Saudi Arabia mobilizes $40B dedicated sovereign fund for AI compute & chips",
+    category: "INVESTMENT",
+    country: "Saudi Arabia",
+    timeAgo: "22m ago",
+    link: "/news/saudi-arabia-launches-40b-ai-investment-fund-infrastructure",
+  },
+  {
+    id: "ticker-2",
+    headline: "Abu Dhabi’s TII officially releases Falcon 3 open-weights multimodal model",
+    category: "RESEARCH",
+    country: "UAE",
+    timeAgo: "1h ago",
+    link: "/news/uae-technology-innovation-institute-deploys-falcon-3",
+  },
+  {
+    id: "ticker-3",
+    headline: "G42 and global tech partners break ground on 1-Gigawatt clean compute corridor",
+    category: "INFRASTRUCTURE",
+    country: "UAE",
+    timeAgo: "2h ago",
+    link: "/news/stargate-mena-g42-accelerates-gigawatt-ai-corridor",
+  },
+  {
+    id: "ticker-4",
+    headline: "Qatar Computing Research Institute unveils ‘Fanar’ sovereign Arabic foundation model",
+    category: "GOVERNMENT",
+    country: "Qatar",
+    timeAgo: "3h ago",
+    link: "/news/qatar-qcri-unveils-fanar-sovereign-arabic-model",
+  },
+  {
+    id: "ticker-5",
+    headline: "Egypt National Council for AI deploys clinical diagnostic platform to 40 public hospitals",
+    category: "HEALTHCARE",
+    country: "Egypt",
+    timeAgo: "5h ago",
+    link: "/news/egypt-national-council-ai-healthcare-diagnostic-platform",
+  },
+  {
+    id: "ticker-6",
+    headline: "Aramco reports 38% reduction in emissions using Metabrain generative AI",
+    category: "ENERGY",
+    country: "Saudi Arabia",
+    timeAgo: "6h ago",
+    link: "/news/aramco-metabrain-ai-upstream-carbon-flaring",
+  },
+  {
+    id: "ticker-7",
+    headline: "Central Bank of Bahrain inaugurates regulatory sandbox for autonomous financial agents",
+    category: "FINTECH",
+    country: "Bahrain",
+    timeAgo: "8h ago",
+    link: "/news/bahrain-fintech-bay-launches-regulatory-sandbox-ai-agents",
+  },
+];
