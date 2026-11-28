@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-brand-lightBg py-10 sm:py-16">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-brand-slate mb-6">
           <Link href="/" className="hover:text-brand-electric">
             Home
@@ -20,7 +20,7 @@ export default function TermsPage() {
           <span className="font-semibold text-brand-midnight">Terms & Conditions</span>
         </nav>
 
-        <div className="rounded-2xl border border-brand-border bg-white p-8 sm:p-12 shadow-subtle">
+        <div className="max-w-5xl rounded-2xl border border-brand-border bg-white p-8 sm:p-12 shadow-subtle">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric mb-2">
             <Shield className="h-4 w-4" />
             <span>Editorial Agreement</span>

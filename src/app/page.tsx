@@ -44,7 +44,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(#2878F0_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-brand-electric/15 blur-[100px] rounded-full pointer-events-none" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Content Column */}
             <div className="lg:col-span-7">
@@ -189,7 +189,7 @@ export default function HomePage() {
           Tightened padding, balanced card proportions
           ========================================================================= */}
       <section aria-labelledby="top-stories-heading" className="py-10 sm:py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
           <div className="flex items-center justify-between border-b border-brand-border pb-3 mb-6">
             <div className="flex items-center gap-2">
               <span className="h-4 w-1 bg-brand-electric rounded-full" />
@@ -343,7 +343,7 @@ export default function HomePage() {
           Interactive-looking regional map section featuring 8 countries
           ========================================================================= */}
       <section aria-labelledby="country-watch-heading" className="py-10 sm:py-14 bg-white border-t border-brand-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric">
@@ -377,7 +377,7 @@ export default function HomePage() {
           Premium research section featuring whitepapers & benchmark studies
           ========================================================================= */}
       <section aria-labelledby="research-heading" className="py-10 sm:py-14 bg-brand-lightBg border-t border-brand-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric">
@@ -420,7 +420,7 @@ export default function HomePage() {
           8 Industry transformation cards across MENA
           ========================================================================= */}
       <section aria-labelledby="industry-spotlight-heading" className="py-10 sm:py-14 bg-white border-t border-brand-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric">
@@ -458,7 +458,7 @@ export default function HomePage() {
           Financial-news-style cards showing VC deals & partnerships
           ========================================================================= */}
       <section aria-labelledby="economy-heading" className="py-10 sm:py-14 bg-brand-lightBg border-t border-brand-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-electric">

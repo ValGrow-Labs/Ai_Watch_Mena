@@ -97,7 +97,7 @@ export default function ResearchReportDetailPage({ params }: PageProps) {
       <div className="min-h-screen bg-brand-lightBg pb-16">
         {/* Breadcrumb Header - Tight */}
         <div className="border-b border-brand-border bg-white py-3">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-brand-slate">
               <Link href="/" className="hover:text-brand-electric transition-colors">
                 Home
@@ -114,7 +114,7 @@ export default function ResearchReportDetailPage({ params }: PageProps) {
           </div>
         </div>
 
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        <div className="w-full max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 pt-6 sm:pt-8">
           {/* Demonstration Notice */}
           <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
             <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />

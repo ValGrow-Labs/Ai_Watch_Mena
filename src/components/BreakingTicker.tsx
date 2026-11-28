@@ -12,9 +12,9 @@ export default function BreakingTicker() {
     <aside
       aria-label="Breaking News Ticker"
       aria-live="polite"
-      className="border-b border-brand-border bg-white text-xs"
+      className="border-b border-brand-border bg-white text-xs w-full"
     >
-      <div className="mx-auto flex max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+      <div className="w-full flex items-center px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Breaking Badge */}
         <div className="flex shrink-0 items-center gap-1.5 border-r border-brand-border py-1.5 pr-3 font-bold text-red-600">
           <span className="relative flex h-2 w-2">

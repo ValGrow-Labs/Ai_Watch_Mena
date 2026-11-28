@@ -20,7 +20,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-brand-midnight text-white">
       {/* Upper Navigation Grid - Tightened padding */}
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-10 sm:py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           {/* Column 1: Brand & Mission */}
           <div className="lg:col-span-2">

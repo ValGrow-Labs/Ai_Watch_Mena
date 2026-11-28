@@ -30,7 +30,7 @@ export default function LatestNewsSection() {
       aria-labelledby="latest-news-heading"
       className="py-10 sm:py-14 bg-brand-lightBg border-t border-brand-border"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 border-b border-brand-border pb-4">
           <div>

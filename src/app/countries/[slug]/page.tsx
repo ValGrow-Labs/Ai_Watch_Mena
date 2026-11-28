@@ -70,7 +70,7 @@ export default function CountryDetailPage({ params }: PageProps) {
     <div className="min-h-screen bg-brand-lightBg pb-16">
       {/* Breadcrumb Header - Tight */}
       <div className="border-b border-brand-border bg-white py-3">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-brand-slate">
             <Link href="/" className="hover:text-brand-electric transition-colors">
               Home
@@ -87,7 +87,7 @@ export default function CountryDetailPage({ params }: PageProps) {
 
       {/* Hero Header - Tightened spacing */}
       <section className="bg-brand-midnight text-white py-8 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div>
               <div className="flex items-center gap-2.5">
@@ -121,7 +121,7 @@ export default function CountryDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Main Dossier Column */}
           <div className="lg:col-span-8 space-y-6">

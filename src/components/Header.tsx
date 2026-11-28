@@ -40,9 +40,9 @@ export default function Header() {
 
   return (
     <>
-      {/* Top micro bar - Global edition & quick intelligence note */}
+      {/* Top micro bar - Full width with edge padding */}
       <div className="bg-brand-midnight text-white text-[11px] font-medium border-b border-white/10 hidden md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-1">
+        <div className="w-full flex items-center justify-between px-4 sm:px-8 lg:px-12 xl:px-16 py-1">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1.5 text-slate-300">
               <Globe className="h-3 w-3 text-brand-electric" />
@@ -75,13 +75,13 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main Sticky Header */}
+      {/* Main Sticky Header - Full width edge to edge */}
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-200 bg-white border-b border-brand-border ${
           isScrolled ? "shadow-header py-2" : "py-2.5 sm:py-3"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="w-full flex items-center justify-between px-4 sm:px-8 lg:px-12 xl:px-16">
           {/* Logo on the Left */}
           <div className="flex items-center">
             <BrandLogo />
@@ -90,7 +90,7 @@ export default function Header() {
           {/* Navigation Menu in the Centre (Desktop) */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-1 xl:gap-2"
           >
             {navLinks.map((link) => {
               const isActive =
@@ -119,7 +119,7 @@ export default function Header() {
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* Search Button */}
             <button
               onClick={() => setSearchOpen(true)}
@@ -158,7 +158,7 @@ export default function Header() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-brand-border bg-white px-4 py-3 lg:hidden animate-fade-in shadow-xl">
+          <div className="border-t border-brand-border bg-white px-4 sm:px-8 py-3 lg:hidden animate-fade-in shadow-xl">
             <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
               {navLinks.map((link) => {
                 const isActive =
@@ -213,7 +213,7 @@ export default function Header() {
         )}
       </header>
 
-      {/* Breaking News Ticker (Directly below Navigation) */}
+      {/* Breaking News Ticker (Full width directly below Navigation) */}
       <BreakingTicker />
 
       {/* Search Modal */}

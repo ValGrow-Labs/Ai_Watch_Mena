@@ -40,7 +40,7 @@ export default function ResearchHubPage() {
 
   return (
     <div className="min-h-screen bg-brand-lightBg py-6 sm:py-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         {/* Breadcrumbs - Tight */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-brand-slate mb-4">
           <Link href="/" className="hover:text-brand-electric transition-colors">
