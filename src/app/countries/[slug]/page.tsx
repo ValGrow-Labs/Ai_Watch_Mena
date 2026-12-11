@@ -2,8 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COUNTRIES_DATA } from "@/data/countries";
-import { ARTICLES_DATA } from "@/data/articles";
 import { INVESTMENT_DEALS_DATA } from "@/data/investments";
+import { getAllNewsArticles, toCardArticle } from "@/lib/news";
 import ArticleCard from "@/components/ArticleCard";
 import InvestmentCard from "@/components/InvestmentCard";
 import {
@@ -51,15 +51,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function CountryDetailPage({ params }: PageProps) {
+// Central CMS articles about this country join its news; regenerate at most every 60 s.
+export const revalidate = 60;
+
+export default async function CountryDetailPage({ params }: PageProps) {
   const country = COUNTRIES_DATA.find((c) => c.slug === params.slug);
 
   if (!country) {
     notFound();
   }
 
-  // Country-specific news
-  const countryNews = ARTICLES_DATA.filter((a) => a.country === country.name);
+  // Country-specific news (the site's articles plus Central CMS articles, newest first)
+  const countryNews = (await getAllNewsArticles())
+    .filter((a) => a.country === country.name)
+    .map(toCardArticle);
 
   // Country-specific investments
   const countryInvestments = INVESTMENT_DEALS_DATA.filter(

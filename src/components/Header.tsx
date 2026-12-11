@@ -7,9 +7,15 @@ import BrandLogo from "@/components/BrandLogo";
 import BreakingTicker from "@/components/BreakingTicker";
 import SearchModal from "@/components/SearchModal";
 import NewsletterModal from "@/components/NewsletterModal";
+import { NewsArticle } from "@/types";
 import { Search, Menu, X, Mail, Globe } from "lucide-react";
 
-export default function Header() {
+interface HeaderProps {
+  /** Central CMS articles for the search modal (from server code). */
+  cmsArticles?: NewsArticle[];
+}
+
+export default function Header({ cmsArticles = [] }: HeaderProps) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -217,7 +223,11 @@ export default function Header() {
       <BreakingTicker />
 
       {/* Search Modal */}
-      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      <SearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        cmsArticles={cmsArticles}
+      />
 
       {/* Newsletter Modal */}
       <NewsletterModal

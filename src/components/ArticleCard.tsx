@@ -11,6 +11,18 @@ interface ArticleCardProps {
   showExcerpt?: boolean;
 }
 
+/** Stands in for the photo when an article has none (Central CMS articles usually don't). */
+function ImagePlaceholder() {
+  return (
+    <div aria-hidden="true" className="relative flex h-full w-full items-center justify-center bg-brand-midnight">
+      <div className="absolute inset-0 bg-[radial-gradient(#2878F0_1px,transparent_1px)] [background-size:16px_16px] opacity-25" />
+      <span className="relative font-editorial text-sm font-bold tracking-wide text-white/80">
+        AI WATCH <span className="text-brand-brightBlue">MENA</span>
+      </span>
+    </div>
+  );
+}
+
 export default function ArticleCard({
   article,
   variant = "standard",
@@ -55,13 +67,17 @@ export default function ArticleCard({
           href={`/news/${article.slug}`}
           className="relative h-40 sm:h-auto sm:w-48 shrink-0 overflow-hidden rounded-lg bg-slate-100"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={article.imageUrl}
-            alt={article.title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
+          {article.imageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={article.imageUrl}
+              alt={article.title}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+          ) : (
+            <ImagePlaceholder />
+          )}
           <span className="absolute top-2 left-2 rounded bg-brand-midnight/90 px-2 py-0.5 text-[9px] font-bold text-white uppercase tracking-wider">
             {article.country}
           </span>
@@ -116,13 +132,17 @@ export default function ArticleCard({
         href={`/news/${article.slug}`}
         className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-100"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={article.imageUrl}
-          alt={article.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          loading="lazy"
-        />
+        {article.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={article.imageUrl}
+            alt={article.title}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        ) : (
+          <ImagePlaceholder />
+        )}
         <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
           <span className="rounded bg-brand-midnight/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
             {article.category}

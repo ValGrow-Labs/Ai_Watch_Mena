@@ -11,6 +11,7 @@ import InvestmentCard from "@/components/InvestmentCard";
 import MenaInteractiveMap from "@/components/MenaInteractiveMap";
 import LatestNewsSection from "@/components/LatestNewsSection";
 import NewsletterSection from "@/components/NewsletterSection";
+import { getAllNewsArticles, toCardArticle } from "@/lib/news";
 import {
   ArrowRight,
   TrendingUp,
@@ -25,10 +26,15 @@ import {
   Lightbulb,
 } from "lucide-react";
 
-export default function HomePage() {
+// Central CMS articles join "Latest AI Developments"; regenerate at most every 60 s.
+export const revalidate = 60;
+
+export default async function HomePage() {
   // Top Stories: 1 large featured article + 3 smaller cards
   const heroFeaturedArticle = ARTICLES_DATA[0]; // Saudi $40B Fund
   const topStoriesList = ARTICLES_DATA.slice(1, 4); // Falcon 3, Qatar Fanar, Stargate G42
+  // Latest AI Developments: the site's articles plus Central CMS articles, newest first
+  const latestArticles = (await getAllNewsArticles()).map(toCardArticle);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -336,7 +342,7 @@ export default function HomePage() {
           SECTION 3 — LATEST AI DEVELOPMENTS
           Clean editorial grid with category filters
           ========================================================================= */}
-      <LatestNewsSection />
+      <LatestNewsSection articles={latestArticles} />
 
       {/* =========================================================================
           SECTION 4 — MENA COUNTRY WATCH

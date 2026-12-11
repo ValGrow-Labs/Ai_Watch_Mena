@@ -1,10 +1,13 @@
 import { MetadataRoute } from "next";
-import { ARTICLES_DATA } from "@/data/articles";
 import { RESEARCH_REPORTS_DATA } from "@/data/research";
 import { COUNTRIES_DATA } from "@/data/countries";
 import { INDUSTRIES_DATA } from "@/data/industries";
+import { getAllNewsArticles } from "@/lib/news";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Includes Central CMS articles; regenerate at most every 60 s.
+export const revalidate = 60;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://aiwatchmena.com";
 
   // Static core routes
@@ -65,8 +68,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // News article dynamic routes
-  const articleRoutes: MetadataRoute.Sitemap = ARTICLES_DATA.map((article) => ({
+  // News article dynamic routes (the site's articles plus Central CMS articles)
+  const articleRoutes: MetadataRoute.Sitemap = (await getAllNewsArticles()).map((article) => ({
     url: `${baseUrl}/news/${article.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly",

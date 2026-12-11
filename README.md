@@ -81,4 +81,19 @@ npm run build
 
 # Start production server
 npm start
+
+# Run the Central CMS adapter tests
+npm test
 ```
+
+---
+
+## Central CMS Articles
+
+The site can also show articles published for it in the Central CMS (site slug `ai-watch-mena`), alongside its own articles in `src/data/articles.ts`.
+
+- **Turn it on:** set the server-only variable `CENTRAL_CMS_URL` to the CMS address, e.g. `CENTRAL_CMS_URL=https://cms.example.com` (see `.env.example`). Unset or empty, the site behaves exactly as before. Never give it a `NEXT_PUBLIC_` name.
+- **Where they appear:** "Latest AI Developments" on the home page, the `/news` listing, the header search, country pages (when the headline names one country) and the sitemap, newest first. The home hero, Top Stories and the `/news` lead dispatch stay the site's own. Each article has its own page at `/news/<slug>`; when a slug exists in both places, the site's own article wins.
+- **Freshness:** pages regenerate at most every 60 seconds, so new CMS articles appear without a rebuild. CMS articles are removed after 5 days, after which their pages return the normal 404.
+- **When the CMS is slow or down:** requests give up after 3 seconds and pages keep working with the site's own articles.
+- **Code:** `src/lib/cms-client.ts` is copied unchanged from the Central CMS repo (`site-client/cms-client.ts`); `src/lib/cms.ts` maps CMS articles to `NewsArticle` (categories: ai-in-business → Technology, generative-ai → AI Innovation, policy-regulation → Government & Policy, anything else → Technology; country from the headline or tags, otherwise Regional); `src/components/CmsArticleBody.tsx` renders article bodies with React elements, never as raw HTML.

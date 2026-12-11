@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ARTICLES_DATA } from "@/data/articles";
-import { NewsCategory } from "@/types";
+import { NewsArticle, NewsCategory } from "@/types";
 import ArticleCard from "@/components/ArticleCard";
 import { ArrowRight, Filter, Sparkles } from "lucide-react";
 
@@ -17,13 +16,18 @@ const CATEGORIES: ("All" | NewsCategory)[] = [
   "Research & Development",
 ];
 
-export default function LatestNewsSection() {
+interface LatestNewsSectionProps {
+  /** The site's articles plus Central CMS articles, newest first (from server code). */
+  articles: NewsArticle[];
+}
+
+export default function LatestNewsSection({ articles }: LatestNewsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<"All" | NewsCategory>("All");
 
   const filteredArticles =
     selectedCategory === "All"
-      ? ARTICLES_DATA.slice(0, 6)
-      : ARTICLES_DATA.filter((a) => a.category === selectedCategory).slice(0, 6);
+      ? articles.slice(0, 6)
+      : articles.filter((a) => a.category === selectedCategory).slice(0, 6);
 
   return (
     <section
@@ -53,7 +57,7 @@ export default function LatestNewsSection() {
             href="/news"
             className="inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm text-brand-electric hover:underline shrink-0"
           >
-            <span>View All News ({ARTICLES_DATA.length})</span>
+            <span>View All News ({articles.length})</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

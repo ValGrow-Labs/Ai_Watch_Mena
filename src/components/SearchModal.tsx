@@ -6,14 +6,17 @@ import { ARTICLES_DATA } from "@/data/articles";
 import { RESEARCH_REPORTS_DATA } from "@/data/research";
 import { COUNTRIES_DATA } from "@/data/countries";
 import { INDUSTRIES_DATA } from "@/data/industries";
+import { NewsArticle } from "@/types";
 import { Search, X, FileText, Globe, Cpu, ArrowRight } from "lucide-react";
 
 interface SearchModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Central CMS articles (from server code). They are the newest, so they're searched first. */
+  cmsArticles?: NewsArticle[];
 }
 
-export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
+export default function SearchModal({ isOpen, onClose, cmsArticles = [] }: SearchModalProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -47,7 +50,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const cleanQ = query.trim().toLowerCase();
 
   const filteredArticles = cleanQ
-    ? ARTICLES_DATA.filter(
+    ? [...cmsArticles, ...ARTICLES_DATA].filter(
         (a) =>
           a.title.toLowerCase().includes(cleanQ) ||
           a.excerpt.toLowerCase().includes(cleanQ) ||

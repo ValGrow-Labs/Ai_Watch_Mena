@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getExtraCmsArticles, toCardArticle } from "@/lib/news";
+
+// The header's search includes Central CMS articles, so every page regenerates at most every 60 s.
+export const revalidate = 60;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -63,11 +67,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Central CMS articles for the header search ([] when the CMS is off or unreachable)
+  const cmsSearchArticles = (await getExtraCmsArticles()).map(toCardArticle);
+
   // Global Schema.org JSON-LD
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -127,7 +134,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-brand-lightBg text-brand-darkText antialiased">
-        <Header />
+        <Header cmsArticles={cmsSearchArticles} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>
