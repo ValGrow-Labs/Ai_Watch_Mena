@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARTICLES_DATA } from "@/data/articles";
+import { getNewsArticleBySlug } from "@/lib/content";
 import ArticleCard from "@/components/ArticleCard";
 import {
   Calendar,
@@ -24,6 +25,7 @@ interface PageProps {
   };
 }
 
+// Local articles are prerendered; Central CMS articles render on demand (their 7-day expiry is honoured).
 export async function generateStaticParams() {
   return ARTICLES_DATA.map((article) => ({
     slug: article.slug,
@@ -31,7 +33,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const article = ARTICLES_DATA.find((a) => a.slug === params.slug);
+  const article = await getNewsArticleBySlug(params.slug);
   if (!article) return { title: "Article Not Found | AI Watch MENA" };
 
   return {
@@ -66,8 +68,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function ArticleDetailPage({ params }: PageProps) {
-  const article = ARTICLES_DATA.find((a) => a.slug === params.slug);
+export default async function ArticleDetailPage({ params }: PageProps) {
+  const article = await getNewsArticleBySlug(params.slug);
 
   if (!article) {
     notFound();
